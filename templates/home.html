@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Level up your coding skills</h1>
+    <p>Sign in with just a username and start solving challenges to earn points and badges.</p>
+    <form method="post" class="login">
+      <input type="text" name="username" placeholder="Choose a username" required>
+      <button type="submit">Enter</button>
+    </form>
+  </div>
+</section>
+
+<section class="grid">
+  <h2>Challenges</h2>
+  <div class="cards">
+    {% for ch in challenges %}
+    <a href="{{ url_for('challenge', cid=ch.id) }}" class="card">
+      <h3>{{ ch.title }}</h3>
+      <p>{{ ch.problem }}</p>
+      <div class="meta">
+        <span>{{ ch.points }} pts</span>
+        <span>{{ ch.type|upper }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid">
+  <h2>Top Players</h2>
+  <table>
+    <thead><tr><th>Rank</th><th>User</th><th>Points</th><th>Badge</th></tr></thead>
+    <tbody>
+      {% for u in top_users %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.points }}</td>
+        <td>{{ u.badge }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

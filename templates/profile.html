@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="profile">
+  <h2>Your Profile</h2>
+  <div class="stats">
+    <div class="pill">User: {{ user.username }}</div>
+    <div class="pill">Points: {{ user.points }}</div>
+    <div class="pill">Badge: {{ user.badge }}</div>
+  </div>
+  <h3>Challenges</h3>
+  <ul class="list">
+    {% for ch in challenges %}
+      <li>
+        <a href="{{ url_for('challenge', cid=ch.id) }}">{{ ch.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

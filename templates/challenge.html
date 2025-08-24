@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="challenge">
+  <h2>{{ ch.title }}</h2>
+  <p class="problem">{{ ch.problem }}</p>
+  {% if ch.type == 'mcq' %}
+    <form method="post" class="answer">
+      <label>Select your answer:</label>
+      <select name="answer">
+        {% for opt in ch.options %}
+          <option value="{{ opt }}">{{ opt }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Submit</button>
+    </form>
+  {% else %}
+    <form method="post" class="answer">
+      <label>Enter your answer:</label>
+      <input type="text" name="answer" placeholder="Type here" required>
+      <button type="submit">Submit</button>
+    </form>
+  {% endif %}
+  <p class="hint"><strong>Hint:</strong> {{ ch.hint }}</p>
+  {% if solved %}
+    <div class="solved">✅ You solved this challenge already. Try others!</div>
+  {% endif %}
+</article>
+{% endblock %}

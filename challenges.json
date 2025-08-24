@@ -1,0 +1,50 @@
+[
+  {
+    "id": "warmup-1",
+    "title": "Sum of Two",
+    "type": "short",
+    "problem": "Given 2 numbers 5 and 7, what is their sum? Enter just the integer.",
+    "points": 10,
+    "correct": "12",
+    "hint": "Add them."
+  },
+  {
+    "id": "mcq-strings",
+    "title": "Python Strings MCQ",
+    "type": "mcq",
+    "problem": "What does len('hello') return?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "error"
+    ],
+    "points": 10,
+    "correct": "5",
+    "hint": "Count the characters."
+  },
+  {
+    "id": "algo-1",
+    "title": "Reverse String",
+    "type": "short",
+    "problem": "Reverse the string 'abcde'. Enter the result.",
+    "points": 15,
+    "correct": "edcba",
+    "hint": "Slicing in Python helps."
+  },
+  {
+    "id": "mcq-bigO",
+    "title": "Time Complexity MCQ",
+    "type": "mcq",
+    "problem": "The time complexity of binary search is:",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "points": 20,
+    "correct": "O(log n)",
+    "hint": "Halving the search space each step."
+  }
+]
